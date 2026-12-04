@@ -6,11 +6,27 @@ let currentDriver = null;
 
 // Initialize App
 window.onload = function () {
+
     if (Object.keys(data).length === 0) {
         data["Driver 1"] = [];
     }
 
     populateDrivers();
+
+    // Build hour dropdowns
+
+    const hoursSelect =
+        document.getElementById("editHours");
+
+    for (let i = 0; i <= 12; i++) {
+        const option =
+            document.createElement("option");
+
+        option.value = i;
+        option.textContent = i;
+
+        hoursSelect.appendChild(option);
+    }
 };
 
 // ---------- DRIVER FUNCTIONS ----------
@@ -111,6 +127,53 @@ function clearForm() {
     document.getElementById("night").checked = false;
 }
 
+function saveEdit() {
+
+    const id =
+        Number(
+            document.getElementById("editId").value
+        );
+
+    const entry =
+        data[currentDriver].find(
+            item => item.id === id
+        );
+
+    if (!entry) return;
+
+    entry.rawDate =
+        document.getElementById("editDate").value;
+
+    entry.date =
+        formatDate(entry.rawDate);
+
+    entry.hours =
+        parseInt(
+            document.getElementById("editHours").value
+        );
+
+    entry.minutes =
+        parseInt(
+            document.getElementById("editMinutes").value
+        );
+
+    entry.location =
+        document.getElementById("editLocation").value;
+
+    entry.instructor =
+        document.getElementById("editInstructor").value;
+
+    entry.night =
+        document.getElementById("editNight").checked;
+
+    saveData();
+
+    renderHistory();
+    updateTotals();
+
+    closeModal();
+}
+
 function deleteEntry(id) {
     const confirmed = confirm("Delete this driving session?");
 
@@ -127,56 +190,38 @@ function deleteEntry(id) {
 }
 
 function editEntry(id) {
+
     const entry = data[currentDriver].find(
         item => item.id === id
     );
 
     if (!entry) return;
 
-    const newDate = prompt(
-        "Date (YYYY-MM-DD)",
-        entry.rawDate
-    );
+    document.getElementById("editId").value =
+        entry.id;
 
-    if (newDate === null) return;
+    document.getElementById("editDate").value =
+        entry.rawDate;
 
-    const newHours = prompt(
-        "Hours",
-        entry.hours
-    );
+    document.getElementById("editHours").value =
+        entry.hours;
 
-    if (newHours === null) return;
+    document.getElementById("editMinutes").value =
+        entry.minutes;
 
-    const newMinutes = prompt(
-        "Minutes",
-        entry.minutes
-    );
+    document.getElementById("editLocation").value =
+        entry.location;
 
-    if (newMinutes === null) return;
+    document.getElementById("editInstructor").value =
+        entry.instructor;
 
-    const newLocation = prompt(
-        "Location (Residential, City, Highway, Rural)",
-        entry.location
-    );
+    document.getElementById("editNight").checked =
+        entry.night;
 
-    if (newLocation === null) return;
-
-    const night = confirm(
-        "Is this night driving?\n\nOK = Yes\nCancel = No"
-    );
-
-    entry.rawDate = newDate;
-    entry.date = formatDate(newDate);
-    entry.hours = parseInt(newHours);
-    entry.minutes = parseInt(newMinutes);
-    entry.location = newLocation;
-    entry.night = night;
-
-    saveData();
-
-    renderHistory();
-    updateTotals();
+    document.getElementById("editModal")
+        .style.display = "flex";
 }
+
 
 // ---------- HISTORY ----------
 
