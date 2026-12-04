@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Texas Driving Log</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js">\</script>
+</head>
+
+<body>
+
+<h1>Texas Learner Driving Log</h1>
+
+<select id="driverSelect"></select>
+
+<input type="text" id="newDriver" placeholder="New Driver Name">
+<button onclick="addDriver()">Add Driver</button>
+
+<hr>
+
+<input type="date" id="date">
+
+<select id="hours">
+<option>0</option>
+<option>1</option>
+<option>2</option>
+<option>3</option>
+<option>4</option>
+<option>5</option>
+</select>
+
+<select id="minutes">
+<option>0</option>
+<option>15</option>
+<option>30</option>
+<option>45</option>
+</select>
+
+<select id="location">
+<option>Residential</option>
+<option>City</option>
+<option>Highway</option>
+<option>Rural</option>
+</select>
+
+<select id="instructor">
+<option>Mom</option>
+<option>Dad</option>
+<option>Other</option>
+</select>
+
+<label>
+<input type="checkbox" id="night">
+Night Driving
+</label>
+
+<button onclick="addEntry()">Add Session</button>
+<button onclick="exportPDF()">Export PDF</button>
+
+<h2>Totals</h2>
+
+<div id="totals"></div>
+
+<h2>Driving History</h2>
+
+<table>
+<thead>
+<tr>
+<th>Date</th>
+<th>Duration</th>
+<th>Location</th>
+<th>Instructor</th>
+<th>Night</th>
+<th>Actions</th>
+</tr>
+</thead>
+
+<tbody id="history"></tbody>
+</table>
+
+<script src="script.js"></script>
+<!-- Edit Modal -->
+
+<div id="editModal" class="modal">
+    <div class="modal-content">
+
+        <h2>Edit Driving Session</h2>
+
+        <input type="hidden" id="editId">
+
+        <label>Date</label>
+        <input type="date" id="editDate">
+
+        <label>Hours</label>
+        <select id="editHours"></select>
+
+        <label>Minutes</label>
+        <select id="editMinutes">
+            <option value="0">0</option>
+            <option value="15">15</option>
+            <option value="30">30</option>
+            <option value="45">45</option>
+        </select>
+
+        <label>Location</label>
+        <select id="editLocation">
+            <option>Residential</option>
+            <option>City</option>
+            <option>Highway</option>
+            <option>Rural</option>
+        </select>
+
+        <label>Instructor</label>
+        <select id="editInstructor">
+            <option>Mom</option>
+            <option>Dad</option>
+            <option>Other</option>
+        </select>
+
+        <label>
+            <input type="checkbox" id="editNight">
+            Night Driving
+        </label>
+
+        <div class="modal-buttons">
+            <button onclick="saveEdit()">Save Changes</button>
+            <button onclick="closeModal()">Cancel</button>
+        </div>
+
+    </div>
+</div>
+</body>
+</html>
