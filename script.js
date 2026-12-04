@@ -174,6 +174,10 @@ function saveEdit() {
     closeModal();
 }
 
+function closeModal() {
+    document.getElementById("editModal").style.display = "none";
+}
+
 function deleteEntry(id) {
     const confirmed = confirm("Delete this driving session?");
 
