@@ -29,6 +29,20 @@ window.onload = function () {
     }
 };
 
+function formatDuration(hours) {
+
+  const totalMinutes =
+    Math.round(hours * 60);
+
+  const hrs =
+    Math.floor(totalMinutes / 60);
+
+  const mins =
+    totalMinutes % 60;
+
+  return `${hrs}h ${mins}m`;
+}
+
 // ---------- DRIVER FUNCTIONS ----------
 
 function populateDrivers() {
@@ -306,17 +320,17 @@ function updateTotals() {
     });
 
     document.getElementById("totals").innerHTML = `
-        <p><strong>Total Hours:</strong> ${totalHours.toFixed(2)}</p>
+        <p><strong>Total Hours:</strong> ${formatDuration(total)}</p>
 
-        <p><strong>Night Hours:</strong> ${nightHours.toFixed(2)}</p>
+        <p><strong>Night Hours:</strong> ${formatDuration(night)}</p>
 
-        <p><strong>City Hours:</strong> ${cityHours.toFixed(2)}</p>
+        <p><strong>City Hours:</strong> ${formatDuration(city)}</p>
 
-        <p><strong>Highway Hours:</strong> ${highwayHours.toFixed(2)}</p>
+        <p><strong>Highway Hours:</strong> ${formatDuration(highway)}</p>
 
-        <p><strong>Residential Hours:</strong> ${residentialHours.toFixed(2)}</p>
+        <p><strong>Residential Hours:</strong> ${formatDuration(residential)}</p>
 
-        <p><strong>Rural Hours:</strong> ${ruralHours.toFixed(2)}</p>
+        <p><strong>Rural Hours:</strong> ${formatDuration(rural)}</p>
     `;
 }
 
