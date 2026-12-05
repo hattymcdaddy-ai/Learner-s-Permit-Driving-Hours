@@ -320,17 +320,17 @@ function updateTotals() {
     });
 
     document.getElementById("totals").innerHTML = `
-        <p><strong>Total Hours:</strong> ${formatDuration(total)}</p>
+        <p><strong>Total Hours:</strong> ${formatDuration(totalHours)}</p>
 
-        <p><strong>Night Hours:</strong> ${formatDuration(night)}</p>
+        <p><strong>Night Hours:</strong> ${formatDuration(nightHours)}</p>
 
-        <p><strong>City Hours:</strong> ${formatDuration(city)}</p>
+        <p><strong>City Hours:</strong> ${formatDuration(cityHours)}</p>
 
-        <p><strong>Highway Hours:</strong> ${formatDuration(highway)}</p>
+        <p><strong>Highway Hours:</strong> ${formatDuration(highwayHours)}</p>
 
-        <p><strong>Residential Hours:</strong> ${formatDuration(residential)}</p>
+        <p><strong>Residential Hours:</strong> ${formatDuration(residentialHours)}</p>
 
-        <p><strong>Rural Hours:</strong> ${formatDuration(rural)}</p>
+        <p><strong>Rural Hours:</strong> ${formatDuration(ruralHours)}</p>
     `;
 }
 
