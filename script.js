@@ -133,11 +133,12 @@ function addEntry() {
 }
 
 function clearForm() {
-    document.getElementById("date").value = "";
+    document.getElementById("date").value =
+    new Date().toISOString().split("T")[0];
     document.getElementById("hours").value = 0;
-    document.getElementById("minutes").value = 0;
-    document.getElementById("location").selectedIndex = 0;
-    document.getElementById("instructor").selectedIndex = 0;
+    document.getElementById("minutes").value = 20;
+    document.getElementById("location").selectedIndex = "city";
+    document.getElementById("instructor").selectedIndex = "dad";
     document.getElementById("night").checked = false;
 }
 
