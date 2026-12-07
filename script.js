@@ -323,6 +323,24 @@ function updateTotals() {
         }
     });
 
+    document.getElementById(
+    "totalProgress"
+).value = totalHours;
+
+document.getElementById(
+    "nightProgress"
+).value = nightHours;
+
+    document.getElementById(
+    "totalProgressText"
+).innerHTML =
+    `${formatDuration(totalHours)} / 50h 0m`;
+
+document.getElementById(
+    "nightProgressText"
+).innerHTML =
+    `${formatDuration(nightHours)} / 10h 0m`;
+
     document.getElementById("totals").innerHTML = `
         <p><strong>Total Hours:</strong> ${formatDuration(totalHours)}</p>
 
