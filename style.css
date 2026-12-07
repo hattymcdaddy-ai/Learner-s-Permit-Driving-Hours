@@ -42,4 +42,14 @@
         background: #222;
         color: white;
     }
+
+  progress {
+
+    width: 100%;
+
+    height: 24px;
+
+    margin-bottom: 10px;
+}
+  
 }
