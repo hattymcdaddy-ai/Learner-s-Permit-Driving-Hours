@@ -27,6 +27,9 @@ window.onload = function () {
 
         hoursSelect.appendChild(option);
     }
+
+    clearForm();
+
 };
 
 function formatDuration(hours) {
@@ -137,8 +140,8 @@ function clearForm() {
     new Date().toISOString().split("T")[0];
     document.getElementById("hours").value = 0;
     document.getElementById("minutes").value = 20;
-    document.getElementById("location").selectedIndex = "city";
-    document.getElementById("instructor").selectedIndex = "dad";
+    document.getElementById("location").value = "City";
+    document.getElementById("instructor").value = "Dad";
     document.getElementById("night").checked = false;
 }
 
