@@ -51,5 +51,12 @@
 
     margin-bottom: 10px;
 }
-  
+
+    .complete {
+
+    color: green;
+
+    font-weight: bold;
+}
+
 }
