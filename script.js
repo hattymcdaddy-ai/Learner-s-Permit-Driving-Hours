@@ -341,6 +341,38 @@ document.getElementById(
 ).innerHTML =
     `${formatDuration(nightHours)} / 10h 0m`;
 
+    const totalPercent =
+    Math.min(
+        (totalHours / 50) * 100,
+        100
+    );
+
+const nightPercent =
+    Math.min(
+        (nightHours / 10) * 100,
+        100
+    );
+
+    document.getElementById(
+    "totalPercent"
+).innerHTML =
+    `${totalPercent.toFixed(0)}% Complete`;
+
+document.getElementById(
+    "nightPercent"
+).innerHTML =
+    `${nightPercent.toFixed(0)}% Complete`;
+
+    document.getElementById("totalStatus").innerHTML =
+    totalHours >= 50
+        ? '<span class="complete">✅ Permit Requirement Complete</span>'
+        : '';
+
+document.getElementById("nightStatus").innerHTML =
+    nightHours >= 10
+        ? '<span class="complete">✅ Night Requirement Complete</span>'
+        : '';
+
     document.getElementById("totals").innerHTML = `
         <p><strong>Total Hours:</strong> ${formatDuration(totalHours)}</p>
 
